@@ -63,6 +63,6 @@ Route::middleware('auth:api')->group(function () {
         Route::get('staff/branch/{branchId}', [StaffProfileController::class, 'byBranch']);
         Route::get('staff/me', [StaffProfileController::class, 'me']);
         Route::get('staff/tables', [StaffKitchenController::class, 'tables']);
-        Route::apiResource('staff', StaffProfileController::class)->only(['index', 'show']);
+        Route::apiResource('staff', StaffProfileController::class)->only(['index', 'show'])->where(['staff' => '[0-9]+']);
     });
 });
